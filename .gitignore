@@ -1,0 +1,16 @@
+node_modules
+dist
+target
+.fixtures
+release
+*.log
+src-tauri/gen
+.internal
+.dev-keys
+*.key
+.env*
+*.db
+*.db-*
+test-results
+playwright-report
+.cargo

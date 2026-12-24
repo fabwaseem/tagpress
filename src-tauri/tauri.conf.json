@@ -1,0 +1,58 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Tagpress",
+  "version": "0.1.0",
+  "identifier": "com.tagpress.desktop",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://localhost:1449",
+    "beforeBuildCommand": "pnpm build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Tagpress",
+        "width": 1360,
+        "height": 860,
+        "minWidth": 900,
+        "minHeight": 600,
+        "decorations": false,
+        "visible": false,
+        "backgroundColor": "#c8a478",
+        "dragDropEnabled": true
+      }
+    ],
+    "security": {
+      "csp": {
+        "default-src": "'self'",
+        "script-src": "'self'",
+        "style-src": "'self' 'unsafe-inline'",
+        "img-src": "'self' data: blob: asset: http://asset.localhost",
+        "font-src": "'self' asset: http://asset.localhost",
+        "connect-src": "ipc: http://ipc.localhost",
+        "object-src": "'none'",
+        "base-uri": "'none'",
+        "form-action": "'none'",
+        "frame-ancestors": "'none'"
+      },
+      "capabilities": ["main"]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico"],
+    "resources": { "../THIRD-PARTY.md": "licences/THIRD-PARTY.md", "../LICENSE": "licences/LICENSE.txt" },
+    "category": "Business",
+    "publisher": "Waseem Anjum",
+    "copyright": "Copyright © 2026 Waseem Anjum",
+    "homepage": "https://fabwaseem.com/",
+    "license": "AGPL-3.0-only",
+    "shortDescription": "Label and barcode design",
+    "longDescription": "Design labels at their true size, fill them from a table and print them on sheets, rolls and thermal printers.",
+    "fileAssociations": [{ "ext": ["tagpress"], "name": "Tagpress design", "description": "Tagpress label design", "role": "Editor" }],
+    "windows": { "nsis": { "installMode": "currentUser" }, "webviewInstallMode": { "type": "downloadBootstrapper" } }
+  }
+}

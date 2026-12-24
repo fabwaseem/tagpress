@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- A label lifting off its roll -->
+  <path fill="#16130f" d="M96 96h832v832H96z"/>
+  <path fill="#c9a26d" d="M96 640h832v288H96z"/>
+  <path fill="#a27c49" d="M96 640h832v34H96z"/>
+  <path fill="#ffd100" d="M196 196h520l112 112v300c0 150-70 210-210 210H196z"/>
+  <path fill="#16130f" d="M828 608c0 150-70 210-210 210 74-28 96-84 88-160 44 12 90-4 122-50z"/>
+  <g fill="#16130f">
+    <path d="M272 300h56v320h-56zM356 300h28v320h-28zM412 300h84v320h-84zM524 300h28v320h-28zM580 300h56v320h-56zM664 300h28v320h-28z"/>
+    <path d="M272 672h300v52H272z"/>
+  </g>
+</svg>

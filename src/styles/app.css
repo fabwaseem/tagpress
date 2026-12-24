@@ -1,0 +1,242 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Copyright (C) 2026 Waseem Anjum */
+
+@import "@fontsource/barlow/400.css";
+@import "@fontsource/barlow/500.css";
+@import "@fontsource/barlow/600.css";
+@import "@fontsource/barlow-condensed/500.css";
+@import "@fontsource/barlow-condensed/600.css";
+@import "@fontsource/barlow-condensed/700.css";
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme inline {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-black: #000;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-bench: var(--bench);
+  --color-card: var(--card);
+  --color-field: var(--field);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-hover: var(--hover);
+  --color-press: var(--press);
+  --color-bar: var(--bar);
+  --color-bar-2: var(--bar-2);
+  --color-on-bar: var(--on-bar);
+  --color-on-bar-2: var(--on-bar-2);
+  --color-tape: var(--tape);
+  --color-tape-2: var(--tape-2);
+  --color-on-tape: var(--on-tape);
+  --color-stop: var(--stop);
+  --color-stop-bg: var(--stop-bg);
+  --color-good: var(--good);
+  --font-sans: "Barlow", "Segoe UI", sans-serif;
+  --font-press: "Barlow Condensed", "Barlow", sans-serif;
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 12.5px;
+  --text-sm--line-height: 17px;
+  --text-base: 14px;
+  --text-base--line-height: 20px;
+  --text-lg: 16px;
+  --text-lg--line-height: 22px;
+  --text-xl: 22px;
+  --text-xl--line-height: 26px;
+  --text-2xl: 34px;
+  --text-2xl--line-height: 36px;
+  --radius-sm: 2px;
+  --radius: 3px;
+  --radius-lg: 5px;
+  --shadow-float: var(--float);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+  }
+  body {
+    background: var(--card);
+    color: var(--ink);
+    font: 400 14px / 20px var(--font-sans);
+    caret-color: var(--ink);
+    cursor: default;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+  }
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+  input,
+  textarea,
+  .selectable {
+    user-select: text;
+  }
+  button {
+    cursor: default;
+  }
+  ::selection {
+    background: var(--tape);
+    color: var(--on-tape);
+  }
+  ::placeholder {
+    color: var(--ink-2);
+    opacity: 1;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+  }
+  .on-bar :focus-visible {
+    outline-color: var(--tape);
+  }
+  ::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--line-2);
+    background-clip: padding-box;
+    border: 3px solid transparent;
+    border-radius: 6px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--ink-2);
+  }
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  input::-webkit-outer-spin-button,
+  input::-webkit-inner-spin-button {
+    display: none;
+  }
+}
+
+.press {
+  font-family: var(--font-press);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+/* A stencil bridge: one thin cut across large condensed letters. */
+.stencil {
+  font-family: var(--font-press);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  mask: linear-gradient(#000 0 calc(50% - 1px), transparent calc(50% - 1px) calc(50% + 0.5px), #000 calc(50% + 0.5px));
+}
+.bench {
+  position: relative;
+  background-color: var(--bench);
+}
+.bench::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: var(--grain);
+  pointer-events: none;
+  background-image: url("./fibre.svg");
+}
+.label-shadow {
+  filter: drop-shadow(0 1px 1px #2b1e0a55) drop-shadow(0 5px 9px #2b1e0a40);
+}
+:root[data-theme="dark"] .label-shadow {
+  filter: drop-shadow(0 1px 1px #000a) drop-shadow(0 6px 12px #0009);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+.pop {
+  animation: pop 140ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+@keyframes feed {
+  to {
+    background-position-x: 24px;
+  }
+}
+/* Unknown length of work: the liner runs. */
+.feed {
+  background: repeating-linear-gradient(115deg, var(--tape) 0 12px, var(--tape-2) 12px 24px);
+  background-size: 26.5px 100%;
+  animation: feed 700ms linear infinite;
+}
+@keyframes breathe {
+  50% {
+    opacity: 0.45;
+  }
+}
+.waiting {
+  background: var(--press);
+  animation: breathe 1.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* The signature: a label lifts off the peeling edge. */
+@keyframes peel {
+  from {
+    transform: translateY(-50%) rotateY(0deg);
+  }
+  55% {
+    opacity: 1;
+  }
+  to {
+    transform: translate(-46px, calc(-50% - 16px)) rotateY(62deg) rotateZ(-5deg);
+    opacity: 0;
+  }
+}
+.peel {
+  transform-origin: 100% 50%;
+  animation: peel 220ms cubic-bezier(0.35, 0, 0.6, 1) both;
+}
+
+/* Windows high contrast throws fills away, and with them which tab, choice or row is the current one. */
+@media (forced-colors: active) {
+  [aria-current]:not([aria-current="false"]),
+  [aria-pressed="true"],
+  [aria-selected="true"],
+  [role="switch"][data-checked],
+  [role="checkbox"][data-checked],
+  [data-highlighted],
+  [data-on="true"] {
+    forced-color-adjust: none;
+    color: HighlightText !important;
+    background: Highlight !important;
+    border-color: Highlight !important;
+  }
+  :is([aria-current]:not([aria-current="false"]), [aria-pressed="true"], [aria-selected="true"], [data-highlighted]) * {
+    color: HighlightText !important;
+  }
+  [role="switch"] > span {
+    forced-color-adjust: none;
+    background: ButtonText !important;
+  }
+  [role="switch"][data-checked] > span {
+    background: HighlightText !important;
+  }
+}
